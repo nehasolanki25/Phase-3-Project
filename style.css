@@ -1,0 +1,99 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap'); */
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ccfbf1, #5eead4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Main Card */
+.quiz-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 45px;
+    border-radius: 20px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Main Heading */
+h1 {
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #0f766e, #14b8a6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Question Text */
+h2 {
+    color: #134e4a;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Start Button */
+.start-btn {
+    width: 160px;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #14b8a6, #0d9488);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.4);
+}
+
+/* Option Buttons */
+button {
+    background: linear-gradient(45deg, #14b8a6, #0d9488);
+    color: white;
+    border: none;
+    padding: 13px;
+    margin: 12px 0;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.4);
+}
+
+/* Result Text */
+#resultText {
+    font-size: 22px;
+    font-weight: 600;
+    color: #0f766e;
+    margin-bottom: 25px;
+}
+
+/* Smooth Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

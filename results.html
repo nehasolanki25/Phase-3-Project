@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Results</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="quiz-container">
+
+        <h1>Quiz Results</h1>
+
+        <h2 id="resultText"></h2>
+
+        <button class="start-btn" onclick="restartQuiz()">Restart Quiz</button>
+
+    </div>
+
+    <script>
+        let params = new URLSearchParams(window.location.search);
+        let score = params.get("score");
+        let total = params.get("total");
+
+        document.getElementById("resultText").innerText =
+            "You scored " + score + " out of " + total + "!";
+
+        function restartQuiz() {
+            window.location.href = "quiz.html";
+        }
+    </script>
+
+</body>
+</html>
