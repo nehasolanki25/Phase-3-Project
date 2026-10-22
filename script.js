@@ -1,131 +1,178 @@
-// question array
 
-let questions = [
-  { question: "What is HTML?",
-    options: [
-      "Programming Language",
-      "Markup Language",
-      "Database",
-      "Operating System"
-    ],
-    correct: 0
-  },
-
-  { question: "What is CSS used for?",
-    options: [
-      "Designing and styling web pages",
-      "Creating database",
-      "Running server",
-      "Making hardware"
-    ],
-    correct: 0
-  },
-
-  { question: "What is Programming?",
-    options: [
-      "Writing instructions for computer",
-      "Playing games",
-      "Using internet",
-      "Watching videos"
-    ],
-    correct: 0
-  },
-
-  { question: "What is JavaScript?",
-    options: [
-      "Styling language",
-      "Markup language",
-      "Programming language",
-      "Database tool"
-    ],
-    correct: 2
-  },
-
-  { question: "How many variable keywords are there in JavaScript?",
-    options: [
-      "1",
-      "2",
-      "3",
-      "4"
-    ],
-    correct: 2
-  },
-
-  { question: "What is the full form of DSA?",
-    options: [
-      "Data System Analysis",
-      "Data Structure and Algorithm",
-      "Digital Software Application",
-      "Data Science Area"
-    ],
-    correct: 1
-  }
+const questions = [
+    {
+        question: "What is HTML?",
+        options: [
+            "Programming Language",
+            "Markup Language",
+            "Database",
+            "Operating System"
+        ],
+        correct: 1
+    },
+    {
+        question: "What is CSS used for?",
+        options: [
+            "Designing and styling web pages",
+            "Creating database",
+            "Running server",
+            "Making hardware"
+        ],
+        correct: 0
+    },
+    {
+        question: "What is Programming?",
+        options: [
+            "Writing instructions for computer",
+            "Playing games",
+            "Using internet",
+            "Watching videos"
+        ],
+        correct: 0
+    },
+    {
+        question: "What is JavaScript?",
+        options: [
+            "Styling language",
+            "Markup language",
+            "Programming language",
+            "Database tool"
+        ],
+        correct: 2
+    },
+    {
+        question: "How many variable declaration keywords are commonly used in JavaScript?",
+        options: [
+            "1",
+            "2",
+            "3",
+            "4"
+        ],
+        correct: 2
+    },
+    {
+        question: "What is the full form of DSA?",
+        options: [
+            "Data System Analysis",
+            "Data Structures and Algorithms",
+            "Digital Software Application",
+            "Data Science Area"
+        ],
+        correct: 1
+    }
 ];
 
 let currentQuestionIndex = 0;
 let score = 0;
+let answered = false;
 
-// Start Quiz
-
+// Start quiz
 function startQuiz() {
+    currentQuestionIndex = 0;
+    score = 0;
+    answered = false;
 
-    // Welcome title hide
-    document.getElementById("mainTitle").style.display = "none";
-
-    // Start button hide
-    document.getElementById("startScreen").style.display = "none";
-
-    // Quiz show
-    document.getElementById("quizScreen").style.display = "block";
+    document.getElementById("startScreen").hidden = true;
+    document.getElementById("quizScreen").hidden = false;
 
     showQuestion();
 }
-// Show Question
 
+// Display current question
 function showQuestion() {
-    let questionObj = questions[currentQuestionIndex];
-    
-    document.getElementById("questionText").innerText = questionObj.question;
-    
-    let optionsDiv = document.getElementById("options");
-    
+    answered = false;
+
+    const questionObj = questions[currentQuestionIndex];
+    const questionNumber = currentQuestionIndex + 1;
+    const totalQuestions = questions.length;
+
+    document.getElementById("questionText").innerText =
+        questionObj.question;
+
+    document.getElementById("questionCounter").innerText =
+        `Question ${questionNumber} of ${totalQuestions}`;
+
+    document.getElementById("progressBar").style.width =
+        `${(currentQuestionIndex / totalQuestions) * 100}%`;
+
+    document.getElementById("progressTrack").setAttribute(
+        "aria-valuenow",
+        currentQuestionIndex
+    );
+
+    document.getElementById("answeredCount").innerText =
+        `${currentQuestionIndex} answered`;
+
+    const optionsDiv = document.getElementById("options");
     optionsDiv.innerHTML = "";
 
-    questionObj.options.forEach(function(option) {
-        let button = document.createElement("button");
+    questionObj.options.forEach(function(option, index) {
+        const button = document.createElement("button");
 
-        button.innerText = option;
+        button.type = "button";
+        button.className = "option-btn";
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.innerText = String.fromCharCode(65 + index);
+
+        const optionText = document.createElement("span");
+        optionText.innerText = option;
+
+        button.appendChild(letter);
+        button.appendChild(optionText);
 
         button.onclick = function() {
-            checkAnswer(option);
+            checkAnswer(index, button);
         };
 
         optionsDiv.appendChild(button);
-
-        optionsDiv.appendChild(document.createElement("br"));
     });
-
 }
 
-//show answer
+// Check selected answer
+function checkAnswer(selectedIndex, selectedButton) {
+    // Prevent answering the same question multiple times
+    if (answered) {
+        return;
+    }
 
-function checkAnswer(selectedOption) {
+    answered = true;
 
-  let correctIndex = questions[currentQuestionIndex].correct;
+    const questionObj = questions[currentQuestionIndex];
+    const allButtons = document.querySelectorAll(".option-btn");
 
-  let correctOption = questions[currentQuestionIndex].options[correctIndex];
+    allButtons.forEach(function(button) {
+        button.disabled = true;
+    });
 
-  if (selectedOption === correctOption) {
-    score++;
-  }
+    if (selectedIndex === questionObj.correct) {
+        score++;
+        selectedButton.classList.add("correct");
+    } else {
+        selectedButton.classList.add("incorrect");
 
-  currentQuestionIndex++;
+        // Highlight the correct answer
+        allButtons[questionObj.correct].classList.add("correct");
+    }
 
-  if (currentQuestionIndex < questions.length) {
-    showQuestion();
-  }
-  else {
-    window.location.href = "results.html?score=" + score + "&total=" + questions.length;
-  }
- 
-}        
+    document.getElementById("answeredCount").innerText =
+        `${currentQuestionIndex + 1} answered`;
+
+    // Briefly show answer feedback before moving on
+    window.setTimeout(function() {
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+            showQuestion();
+        } else {
+            finishQuiz();
+        }
+    }, 700);
+}
+
+// Finish quiz and open results page
+function finishQuiz() {
+    window.location.href =
+        `results.html?score=${score}&total=${questions.length}`;
+}

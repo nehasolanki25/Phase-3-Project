@@ -1,35 +1,121 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Quiz Results</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results | Quiz Master</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="quiz-container">
-
-        <h1>Quiz Results</h1>
-
-        <h2 id="resultText"></h2>
-
-        <button class="start-btn" onclick="restartQuiz()">Restart Quiz</button>
-
-    </div>
-
+    <main class="quiz-container">
+        <header class="app-header">
+            <div class="brand-icon">Q</div>
+            <span class="brand-name">Quiz Master</span>
+            <span class="header-tag">COMPLETED</span>
+        </header>
+        <section class="result-screen">
+            <div class="result-icon" id="resultIcon">🏆</div>
+            <p class="eyebrow">QUIZ COMPLETED</p>
+            <h1 id="resultHeading">Well Done!</h1>
+            <p class="result-description" id="resultDescription">
+                You completed the quiz. Here's how you performed.
+            </p>
+            <div class="score-card">
+                <p class="score-label">YOUR FINAL SCORE</p>
+                <div class="score-number" id="resultText">
+                    0 / 6
+                </div>
+                <span class="score-percentage" id="percentage">
+                    0% Score
+                </span>
+            </div>
+            <p class="result-message" id="resultMessage">
+                Every attempt is a chance to learn!
+            </p>
+            <button
+                class="start-btn"
+                type="button"
+                onclick="restartQuiz()"
+            >
+                <span>Try Again</span>
+                <span>↻</span>
+            </button>
+            <p class="footer-note">
+                Keep learning. Keep improving.
+            </p>
+        </section>
+    </main>
     <script>
-        let params = new URLSearchParams(window.location.search);
-        let score = params.get("score");
-        let total = params.get("total");
+        const params = new URLSearchParams(window.location.search);
+        const scoreParam = params.get("score");
+        const totalParam = params.get("total");
+        const score = Number(scoreParam);
+        const total = Number(totalParam);
+        const validResult =
+            scoreParam !== null &&
+            totalParam !== null &&
+            scoreParam.trim() !== "" &&
+            totalParam.trim() !== "" &&
+            Number.isInteger(score) &&
+            Number.isInteger(total) &&
+            total > 0 &&
+            score >= 0 &&
+            score <= total;
+        if (!validResult) {
+            document.getElementById("resultHeading").innerText =
+                "No Quiz Result";
+            document.getElementById("resultDescription").innerText =
+                "Please start the quiz to see your result.";
+            document.getElementById("resultIcon").innerText = "✦";
+            document.getElementById("resultText").innerText = "--";
+            document.getElementById("percentage").innerText = "--";
+            document.getElementById("resultMessage").innerText =
+                "Your next attempt starts here!";
+            document.querySelector(".start-btn").innerHTML =
+                "<span>Start Quiz</span><span>→</span>";
+        } else {
+            const percentage = Math.round((score / total) * 100);
+            document.getElementById("resultText").innerText =
+                `${score} / ${total}`;
+            document.getElementById("percentage").innerText =
+                `${percentage}% Score`;
 
-        document.getElementById("resultText").innerText =
-            "You scored " + score + " out of " + total + "!";
+            if (percentage === 100) {
+                document.getElementById("resultIcon").innerText = "🏆";
+                document.getElementById("resultHeading").innerText =
+                    "Perfect Score!";
+
+                document.getElementById("resultDescription").innerText =
+                    "Amazing! You answered every question correctly.";
+
+                document.getElementById("resultMessage").innerText =
+                    "Excellent work. Keep it up!";
+            } else if (percentage >= 60) {
+                document.getElementById("resultIcon").innerText = "🎉";
+                document.getElementById("resultHeading").innerText =
+                    "Great Job!";
+
+                document.getElementById("resultDescription").innerText =
+                    "You're making good progress. Keep practising.";
+
+                document.getElementById("resultMessage").innerText =
+                    "You're getting better with every attempt!";
+            } else {
+                document.getElementById("resultIcon").innerText = "🌱";
+                document.getElementById("resultHeading").innerText =
+                    "Keep Practising!";
+
+                document.getElementById("resultDescription").innerText =
+                    "Review the basics and give it another try.";
+
+                document.getElementById("resultMessage").innerText =
+                    "Every mistake is an opportunity to learn.";
+            }
+        }
 
         function restartQuiz() {
-            window.location.href = "quiz.html";
+            window.location.href = "index.html";
         }
     </script>
-
 </body>
 </html>
